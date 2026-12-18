@@ -2,6 +2,12 @@ import { FLEET } from "../data/content";
 import { buildMessage, whatsappHref } from "../utils/contact";
 import Photo from "./Photo";
 
+const TRAVELLER_PHOTOS = [
+  { image: "tempo-traveller-exterior", alt: "Our white Force Traveller, seen from the back and side", position: "50% 62%" },
+  { image: "tempo-traveller-interior-lights", alt: "Tempo Traveller cabin with rows of seats and ceiling lights" },
+  { image: "tempo-traveller-interior-seats", alt: "Tempo Traveller push-back seats and aisle" },
+];
+
 export default function Fleet() {
   return (
     <section className="section section--dark" id="fleet">
@@ -19,7 +25,7 @@ export default function Fleet() {
               <div className="car__body">
                 <div className="car__head">
                   <h3>{v.type}</h3>
-                  <p className="plate">₹{v.perKm}/km</p>
+                  <p className="plate">{v.perKm === null ? "Ask fare" : `₹${v.perKm}/km`}</p>
                 </div>
                 <p className="car__meta">{v.models}. {v.seats} seats, {v.bags} {v.bags === "1" ? "bag" : "bags"}.</p>
                 <p>{v.line}</p>
@@ -30,6 +36,16 @@ export default function Fleet() {
             </li>
           ))}
         </ul>
+        <div className="traveller">
+          <h3 data-reveal>Travelling as a group? Step inside our Tempo Travellers</h3>
+          <ul>
+            {TRAVELLER_PHOTOS.map((p) => (
+              <li key={p.image} data-reveal>
+                <Photo name={p.image} alt={p.alt} position={p.position} sizes="(min-width: 48rem) 33vw, 100vw" />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

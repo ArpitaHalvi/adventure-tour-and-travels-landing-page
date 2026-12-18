@@ -23,7 +23,7 @@ export const NAV = [
 export const DESTINATIONS = [
   { label: "Bhedaghat", drop: "Bhedaghat", image: "place-bhedaghat-marble-rocks", width: 1920, position: "50% 60%" },
   { label: "Maihar", drop: "Maihar", image: "place-maihar-temple", width: 1400, position: "50% 35%" },
-  { label: "Bandhavgarh", drop: "Bandhavgarh", image: "place-bandhavgarh-tiger", width: 1400, position: "50% 55%" },
+  { label: "Bandhavgarh", drop: "Bandhavgarh", image: "bandhavgarh-tiger-safari", width: 1360, position: "50% 65%" },
   { label: "Pachmarhi", drop: "Pachmarhi", image: "place-pachmarhi-hills", width: 1400, position: "50% 65%" },
 ];
 
@@ -35,7 +35,6 @@ export const PHOTO_CREDITS = [
   { title: "Marble rocks alongside Narmada River", author: "Karan Dhawan India", source: commons(49817038), licence: "CC BY-SA 4.0", licenceUrl: BY_SA_4 },
   { title: "Dhuandhar Waterfall on the River Narmada", author: "Anshikasjv12", source: commons(49333919), licence: "CC BY-SA 4.0", licenceUrl: BY_SA_4 },
   { title: "Sharada Temple Maihar", author: "LRBurdak", source: commons(3023734), licence: "CC BY-SA 3.0", licenceUrl: BY_SA_3 },
-  { title: "Bandhavgarh tiger", author: "Kojagiri", source: commons(49799105), licence: "CC BY-SA 4.0", licenceUrl: BY_SA_4 },
   { title: "A view of pachmarhi hills", author: "Shahrukhalam334", source: commons(49746021), licence: "CC BY-SA 4.0", licenceUrl: BY_SA_4 },
 ];
 
@@ -44,33 +43,30 @@ export const TRUST = ["No hidden charges", "Verified drivers", "Clean AC cars", 
 export const SERVICES = [
   { title: "Airport Transfers", text: `On-time pickup and drop at ${CITY} Airport. We track your flight, so a delay never costs you extra waiting.` },
   { title: "Railway Station Pickup", text: `Arriving at ${CITY} Junction late at night? Your driver will be waiting with a name board.` },
-  { title: "Local Hourly Rental", text: "Book a car for 4 hours / 40 km or 8 hours / 80 km for shopping, meetings or city sightseeing." },
-  { title: "One Way Outstation", text: "Pay only for one side. Drop to Maihar, Kanha, Bandhavgarh and more." },
+  { title: "Jabalpur City Cab", text: "Car rental in Jabalpur for 4 hours / 40 km or 8 hours / 80 km: shopping, meetings or city sightseeing." },
+  { title: "One Way Outstation", text: "Pay only for one side. Drop to Rewa, Nagpur, Prayagraj and more." },
   { title: "Round Trip Outstation", text: "Keep the car and driver for your whole trip, with flexible stops along the way." },
   { title: "Temple & Sightseeing Tours", text: "Day trips to Maihar Devi and other popular spots, with drivers who know the timings and parking." },
   { title: "Wedding & Events", text: "Decorated cars and Tempo Travellers for baraat, guests and family functions." },
   { title: "Corporate Travel", text: "Monthly billing, GST invoices and dedicated cars for your company’s staff and guests." },
 ];
 
-export type Route = {
-  to: string;
-  km: number; // CONFIRM: approximate road distance from Jabalpur
-  sedanOneWay: number | null;
-  suvOneWay: number | null;
-  sedanRoundTrip: number | null;
-};
-
-const route = (to: string, km: number): Route => ({
-  to, km, sedanOneWay: null, suvOneWay: null, sedanRoundTrip: null,
-});
-
-export const ROUTES: Route[] = [
-  route("Bhedaghat", 23),
-  route("Maihar", 165),
-  route("Kanha National Park", 165),
-  route("Bandhavgarh", 190),
-  route("Amarkantak", 230),
-  route("Pachmarhi", 250),
+/* Client's routes. `km` is an approximate road distance (CONFIRM); null hides it. */
+export const ROUTES: { to: string; km: number | null }[] = [
+  { to: "Katni", km: 95 },
+  { to: "Kanha", km: 165 },
+  { to: "Satna", km: 190 },
+  { to: "Rewa", km: 230 },
+  { to: "Nagpur", km: 270 },
+  { to: "Mauganj", km: 290 },
+  { to: "Dhagarh", km: null }, // CONFIRM spelling
+  { to: "Prayagraj", km: 370 },
+  { to: "Kanpur", km: 450 },
+  { to: "Banaras", km: 460 },
+  { to: "Delhi", km: 850 },
+  { to: "Pune", km: 900 },
+  { to: "Mumbai", km: 1050 },
+  { to: "Bihar", km: null },
 ];
 
 export type Vehicle = {
@@ -78,7 +74,7 @@ export type Vehicle = {
   models: string;
   seats: string;
   bags: string;
-  perKm: number; // CONFIRM
+  perKm: number | null; // null shows as "Ask fare"
   line: string;
   image: string;
   alt: string;
@@ -86,11 +82,11 @@ export type Vehicle = {
 };
 
 export const FLEET: Vehicle[] = [
-  { type: "Sedan", models: "Dzire, Etios, Aura", seats: "4", bags: "2", perKm: 12, line: "Our most booked car for airport and Maihar trips.", image: "sedan-maruti-dzire-white", alt: "White Maruti Dzire sedan taxi", position: "50% 58%" },
-  { type: "SUV", models: "Ertiga, Kia Carens", seats: "6", bags: "3", perKm: 15, line: "Room for the whole family and their luggage.", image: "suv-ertiga-white-hill-road", alt: "White Maruti Ertiga parked beside a wooded hill", position: "50% 60%" },
-  { type: "Hatchback", models: "Baleno, WagonR, Celerio", seats: "4", bags: "1", perKm: 11, line: "Budget-friendly for city rides and short trips.", image: "hatchback-baleno-hills", alt: "White Maruti Baleno hatchback in front of green hills", position: "50% 62%" },
+  { type: "Sedan", models: "Dzire, Etios, Aura", seats: "4", bags: "2", perKm: 11, line: "Our most booked car for airport and Maihar trips.", image: "sedan-maruti-dzire-white", alt: "White Maruti Dzire sedan taxi", position: "50% 58%" },
+  { type: "SUV", models: "Ertiga, Kia Carens", seats: "6", bags: "3", perKm: 14, line: "Room for the whole family and their luggage.", image: "suv-ertiga-white-hill-road", alt: "White Maruti Ertiga parked beside a wooded hill", position: "50% 60%" },
+  { type: "Hatchback", models: "Baleno, WagonR, Celerio", seats: "4", bags: "1", perKm: null, line: "Budget-friendly for city rides and short trips.", image: "hatchback-baleno-hills", alt: "White Maruti Baleno hatchback in front of green hills", position: "50% 62%" },
   { type: "Premium SUV", models: "Innova Crysta", seats: "7", bags: "4", perKm: 18, line: "Extra comfort for long drives and VIP guests.", image: "premium-suv-toyota-innova-crysta", alt: "White Toyota Innova Crysta, front view", position: "50% 68%" },
-  { type: "Tempo Traveller", models: "Force Traveller, Urbania", seats: "12–20", bags: "10+", perKm: 25, line: "Perfect for group tours, weddings and yatras.", image: "tempo-traveller-force-urbania", alt: "White Force Urbania tempo traveller", position: "50% 45%" },
+  { type: "Tempo Traveller", models: "Force Traveller, Urbania", seats: "12–20", bags: "10+", perKm: null, line: "Perfect for group tours, weddings and yatras.", image: "tempo-traveller-force-urbania", alt: "White Force Urbania tempo traveller", position: "50% 45%" },
 ];
 
 export type TourPackage = {
@@ -106,7 +102,7 @@ export type TourPackage = {
 export const PACKAGES: TourPackage[] = [
   { name: `${CITY} Sightseeing`, days: "1 day", plan: "Bhedaghat Marble Rocks, Dhuandhar Falls, Chausath Yogini Temple and Gwarighat on the Narmada.", sedan: null, suv: null, image: "place-dhuandhar-falls", alt: "Dhuandhar Falls on the Narmada" },
   { name: "Maihar Devi Darshan", days: "1 day", plan: "Early morning pickup, darshan at Maa Sharda temple and nearby temples, back by evening.", sedan: null, suv: null, image: "place-maihar-temple", alt: "Maa Sharda temple at Maihar" },
-  { name: "Bandhavgarh + Maihar", days: "2 days", plan: `Day 1: Bandhavgarh and night stay. Day 2: Maihar darshan, then back to ${CITY}.`, sedan: null, suv: null, image: "place-bandhavgarh-tiger", alt: "A tiger resting in Bandhavgarh" },
+  { name: "Bandhavgarh + Maihar", days: "2 days", plan: `Day 1: Bandhavgarh and night stay. Day 2: Maihar darshan, then back to ${CITY}.`, sedan: null, suv: null, image: "bandhavgarh-tiger-safari", alt: "Two tigers crossing a safari track in front of jeeps" },
   { name: "Pachmarhi Weekend Trip", days: "2 days", plan: "Bee Falls, Jata Shankar and Dhoopgarh at a relaxed pace.", sedan: null, suv: null, image: "place-pachmarhi-hills", alt: "Forest and hills around Pachmarhi" },
 ];
 
@@ -125,10 +121,15 @@ export const STEPS = [
   { title: "Sit back and ride", text: "Your driver’s name and number reach you before pickup. Pay by UPI, cash or card after the ride." },
 ];
 
-/* Paste real Google reviews only. */
-export const REVIEWS: { quote: string; name: string; city: string }[] = [];
-export const RATING: { stars: string; count: string } | null = null as { stars: string; count: string } | null;
-export const GOOGLE_REVIEWS_URL: string = "";
+/* Real customer reviews only, in the customer's own words. */
+export const REVIEWS: { quote: string; name: string; stars: number; city?: string }[] = [
+  { name: "Neela Tayade", stars: 5, quote: "It was a good experience with our driver Tarun. The cab came on time, journey was smooth, vehicle was clean and in good condition. It was affordable rates. Overall it was best experience." },
+  { name: "Nitiksha", stars: 5, quote: "Nice service and vehicles are good condition even drivers were polite and friendly." },
+  { name: "Abhinay", stars: 5, quote: "Comfortable vehicles and driver is best." },
+];
+/* From the Google Business listing. Update as the rating changes. */
+export const RATING: { stars: string; count: string } | null = { stars: "4.7", count: "80" };
+export const GOOGLE_REVIEWS_URL: string = AppConfig.mapLink;
 export const CORPORATE_CLIENTS: string[] = [];
 
 export const POLICY: [string, string][] = [
@@ -143,7 +144,7 @@ export const POLICY: [string, string][] = [
 ];
 
 export const FAQS = [
-  { q: `What is the taxi fare from ${CITY} to Maihar?`, a: "It depends on the car and whether you travel one way or return the same day. Send us your date on WhatsApp and we reply with the exact fare before you book." },
+  { q: `What is the taxi fare from ${CITY}?`, a: "Sedan ₹11 per km, Ertiga ₹14 per km and Innova Crysta ₹18 per km. Send us your route and date on WhatsApp and we reply with the full fare before you book." },
   { q: "Are toll and parking included?", a: "No, toll and parking are paid as per actual. We tell you the expected amount before the trip." },
   { q: "Do you offer one-way drops?", a: "Yes. For most outstation routes you pay only for one side." },
   { q: "How can I pay?", a: "UPI, cash, debit or credit card. Corporate clients can get monthly GST invoices." },
@@ -153,10 +154,13 @@ export const FAQS = [
 ];
 
 export const FOOTER_LINKS = [
-  { label: `${CITY} to Maihar Taxi`, href: "#routes" },
+  { label: `${CITY} to Rewa Taxi`, href: "#routes" },
   { label: `${CITY} to Kanha Taxi`, href: "#routes" },
+  { label: `${CITY} to Prayagraj Taxi`, href: "#routes" },
+  { label: `${CITY} to Nagpur Taxi`, href: "#routes" },
+  { label: `${CITY} City Cab`, href: "#services" },
+  { label: `Car Rental ${CITY}`, href: "#fleet" },
   { label: "Airport Taxi", href: "#services" },
-  { label: "Local Car Rental", href: "#services" },
   { label: "Tempo Traveller Hire", href: "#fleet" },
 ];
 

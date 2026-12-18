@@ -36,6 +36,8 @@ h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
 .btn:active { transform: translateY(1px); }
 .btn--secondary { background: var(--color-secondary); color: var(--color-on-secondary); }
 .btn--secondary:hover { background: var(--color-secondary-strong); }
+.btn--whatsapp { background: var(--color-whatsapp); color: var(--color-on-whatsapp); }
+.btn--whatsapp:hover { background: var(--color-whatsapp-strong); }
 .btn--block { width: 100%; }
 .btn--small { min-height: 2.75rem; padding: 0.4rem 1.1rem; }
 

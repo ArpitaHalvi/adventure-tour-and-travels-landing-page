@@ -3,36 +3,42 @@
   hard-codes a colour.
 */
 :root {
-  /* Brand: "Ocean trust" */
-  --color-primary: #1d4ed8;          /* royal blue */
-  --color-primary-strong: #0b1f5c;   /* navy: dark sections, hero scrim */
-  --color-primary-soft: #e3ebff;     /* icon chips, quiet fills */
+  /* Brand: "Minimal mono" */
+  --color-primary: #0a0a0a;          /* black: headings, selected states */
+  --color-primary-strong: #0a0a0a;   /* dark sections, hero scrim */
+  --color-primary-soft: #f4f4f5;     /* icon chips, price pills */
   --color-on-primary: #ffffff;
-  --color-on-primary-muted: #c9d6ff;
+  --color-on-primary-muted: #a1a1aa;
 
-  --color-secondary: #ff6b4a;        /* coral: every main button */
-  --color-secondary-strong: #ff8468; /* hover */
-  --color-on-secondary: #0b1533;     /* dark text keeps contrast on coral */
+  --color-secondary: #2563eb;        /* electric blue: every main button */
+  --color-secondary-strong: #1d4ed8; /* hover */
+  --color-on-secondary: #ffffff;
+  --color-accent-on-dark: #60a5fa;   /* blue text on black or photos */
 
   /* Neutrals */
   --color-surface: #ffffff;          /* cards */
-  --color-surface-alt: #f5f8ff;      /* page background */
-  --color-surface-sunken: #e6edfb;
-  --color-text: #0f1a38;
-  --color-text-muted: #47547a;
-  --color-border: #cdd8f0;
+  --color-surface-alt: #ffffff;      /* page background */
+  --color-surface-sunken: #f4f4f5;   /* tinted sections */
+  --color-text: #0a0a0a;
+  --color-text-muted: #52525b;
+  --color-border: #e4e4e7;
+
+  --color-whatsapp: #25d366;         /* buttons with the WhatsApp icon */
+  --color-whatsapp-strong: #1fbd5a;  /* hover */
+  --color-on-whatsapp: #ffffff;
+  --color-star: #fbbf24;             /* review stars */
 
   --color-error: #b3261e;
-  --color-focus: #1668c7;
+  --color-focus: #2563eb;
 
   /* Type */
   --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
 
   /* Shape and space */
-  --radius: 16px;
-  --radius-small: 10px;
-  --shadow-card: 0 1px 2px rgb(11 31 92 / 0.06), 0 8px 24px -12px rgb(11 31 92 / 0.18);
-  --shadow-float: 0 24px 60px -20px rgb(5 14 46 / 0.55);
+  --radius: 12px;
+  --radius-small: 8px;
+  --shadow-card: 0 0 0 1px rgb(10 10 10 / 0.07), 0 8px 24px -16px rgb(10 10 10 / 0.2);
+  --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.55);
   --gutter: clamp(1rem, 3.5vw, 2.5rem);
   --section-space: clamp(4rem, 9vw, 8rem);
   --max-width: 80rem;

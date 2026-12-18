@@ -1,6 +1,11 @@
 import { useState, type SubmitEvent } from "react";
 import { CITY, FLEET } from "../data/content";
-import { buildMessage, isValidMobile, openWhatsApp, today } from "../utils/contact";
+import {
+  buildMessage,
+  isValidMobile,
+  openWhatsApp,
+  today,
+} from "../utils/contact";
 import { WhatsAppIcon } from "./Icons";
 
 const TRIPS = ["One Way", "Round Trip", "Local Rental", "Airport"] as const;
@@ -44,7 +49,13 @@ export default function BookingForm({ destination }: { destination: string }) {
         <legend className="sr-only">Trip type</legend>
         {TRIPS.map((t) => (
           <label key={t}>
-            <input type="radio" name="trip" value={t} checked={trip === t} onChange={() => setTrip(t)} />
+            <input
+              type="radio"
+              name="trip"
+              value={t}
+              checked={trip === t}
+              onChange={() => setTrip(t)}
+            />
             <span>{t}</span>
           </label>
         ))}
@@ -53,7 +64,15 @@ export default function BookingForm({ destination }: { destination: string }) {
       <div className="fields">
         <label className="field field--wide">
           Pickup location
-          <input name="pickup" required placeholder={trip === "Airport" ? `${CITY} Airport or your address` : "Area or landmark"} />
+          <input
+            name="pickup"
+            required
+            placeholder={
+              trip === "Airport"
+                ? `${CITY} Airport or your address`
+                : "Area or landmark"
+            }
+          />
         </label>
 
         {trip === "Local Rental" ? (
@@ -67,7 +86,15 @@ export default function BookingForm({ destination }: { destination: string }) {
         ) : (
           <label className="field field--wide">
             Drop location
-            <input key={destination} name="drop" defaultValue={destination} required placeholder={trip === "Airport" ? "Airport or destination" : "City or place"} />
+            <input
+              key={destination}
+              name="drop"
+              defaultValue={destination}
+              required
+              placeholder={
+                trip === "Airport" ? "Airport or destination" : "City or place"
+              }
+            />
           </label>
         )}
 
@@ -88,20 +115,37 @@ export default function BookingForm({ destination }: { destination: string }) {
         <label className="field">
           Car type
           <select name="car">
-            {FLEET.map((v) => <option key={v.type}>{v.type}</option>)}
+            {FLEET.map((v) => (
+              <option key={v.type}>{v.type}</option>
+            ))}
           </select>
         </label>
         <label className="field">
           Your mobile number
-          <input type="tel" name="mobile" inputMode="tel" autoComplete="tel" required aria-invalid={mobileError ? true : undefined} aria-describedby={mobileError ? "booking-mobile-error" : undefined} onChange={() => setMobileError("")} />
+          <input
+            type="tel"
+            name="mobile"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+            aria-invalid={mobileError ? true : undefined}
+            aria-describedby={mobileError ? "booking-mobile-error" : undefined}
+            onChange={() => setMobileError("")}
+          />
         </label>
       </div>
-      {mobileError && <p className="error" id="booking-mobile-error" role="alert">{mobileError}</p>}
+      {mobileError && (
+        <p className="error" id="booking-mobile-error" role="alert">
+          {mobileError}
+        </p>
+      )}
 
-      <button className="btn btn--secondary btn--block" type="submit">
+      <button className="btn btn--whatsapp btn--block" type="submit">
         <WhatsAppIcon /> Get Fare on WhatsApp
       </button>
-      <p className="booking__note">We reply within 5 minutes. No advance needed to enquire.</p>
+      <p className="booking__note">
+        We reply within minutes. No advance needed to enquire.
+      </p>
     </form>
   );
 }

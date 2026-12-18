@@ -27,8 +27,10 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         ScrollTrigger.batch("[data-reveal]", {
           start: "top 92%",
           once: true,
+          // A jump (nav link, fast scroll) enters many elements at once, so cap the
+          // total stagger; otherwise the ones on screen wait seconds for their turn.
           onEnter: (batch) =>
-            gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out", stagger: 0.07, overwrite: true, clearProps: "transform,opacity,visibility" }),
+            gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out", stagger: Math.min(0.07, 0.35 / batch.length), overwrite: true, clearProps: "transform,opacity,visibility" }),
         });
 
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((frame) => {

@@ -6,7 +6,7 @@ import Photo from "./Photo";
 const LOOK = {
   "Airport Transfers": { icon: Plane, photo: "sedan-dzire-temple-night", position: "50% 62%" },
   "Railway Station Pickup": { icon: TrainFront },
-  "Local Hourly Rental": { icon: Clock4 },
+  "Jabalpur City Cab": { icon: Clock4 },
   "One Way Outstation": { icon: Route },
   "Round Trip Outstation": { icon: Repeat },
   "Temple & Sightseeing Tours": { icon: Landmark, photo: "place-maihar-temple", position: "50% 30%" },
@@ -20,7 +20,7 @@ export default function Services() {
       <div className="wrap">
         <div className="heading heading--center" data-reveal>
           <h2>One Call for Every Journey</h2>
-          <p>From a quick airport drop to a week-long road trip, we have the right car and driver for you.</p>
+          <p>Taxi service in Jabalpur and car rental for every trip, from a quick airport drop to a week-long road trip.</p>
         </div>
         <ul className="services">
           {SERVICES.map((s) => {

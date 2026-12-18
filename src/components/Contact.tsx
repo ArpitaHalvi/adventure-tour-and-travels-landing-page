@@ -42,7 +42,7 @@ export default function Contact() {
             <div><dt>Phone</dt><dd><a href={telHref}>{BUSINESS.phoneNumber}</a></dd></div>
             <div><dt>WhatsApp</dt><dd><a href={whatsappHref(GENERAL_MESSAGE)} target="_blank" rel="noopener noreferrer">{BUSINESS.phoneNumber}</a></dd></div>
             <div><dt>Email</dt><dd><a href={mailHref}>{BUSINESS.email}</a></dd></div>
-            <div><dt>Office</dt><dd>{BUSINESS.address}</dd></div>
+            <div><dt>Office</dt><dd>{BUSINESS.address}<br /><a href={BUSINESS.mapLink} target="_blank" rel="noopener noreferrer">Open in Google Maps</a></dd></div>
             <div><dt>Open</dt><dd>24 hours, 7 days</dd></div>
           </dl>
         </div>
@@ -60,13 +60,13 @@ export default function Contact() {
             <label className="field field--wide">Message<textarea name="message" rows={3} /></label>
           </div>
           {mobileError && <p className="error" id="enquiry-mobile-error" role="alert">{mobileError}</p>}
-          <button className="btn btn--secondary btn--block" type="submit"><WhatsAppIcon /> Send Enquiry</button>
+          <button className="btn btn--whatsapp btn--block" type="submit"><WhatsAppIcon /> Send Enquiry</button>
         </form>
 
         <iframe
           className="contact__map"
           title={`Map to the ${BUSINESS.name} office`}
-          src={`https://maps.google.com/maps?q=${encodeURIComponent(BUSINESS.address)}&z=15&output=embed`}
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(BUSINESS.mapQuery)}&z=15&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />

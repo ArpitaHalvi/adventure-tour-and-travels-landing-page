@@ -1,0 +1,40 @@
+/*
+  Global theme. Change the brand colours here; nothing else in the app
+  hard-codes a colour.
+*/
+:root {
+  /* Brand: "Ocean trust" */
+  --color-primary: #1d4ed8;          /* royal blue */
+  --color-primary-strong: #0b1f5c;   /* navy: dark sections, hero scrim */
+  --color-primary-soft: #e3ebff;     /* icon chips, quiet fills */
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: #c9d6ff;
+
+  --color-secondary: #ff6b4a;        /* coral: every main button */
+  --color-secondary-strong: #ff8468; /* hover */
+  --color-on-secondary: #0b1533;     /* dark text keeps contrast on coral */
+
+  /* Neutrals */
+  --color-surface: #ffffff;          /* cards */
+  --color-surface-alt: #f5f8ff;      /* page background */
+  --color-surface-sunken: #e6edfb;
+  --color-text: #0f1a38;
+  --color-text-muted: #47547a;
+  --color-border: #cdd8f0;
+
+  --color-error: #b3261e;
+  --color-focus: #1668c7;
+
+  /* Type */
+  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+
+  /* Shape and space */
+  --radius: 16px;
+  --radius-small: 10px;
+  --shadow-card: 0 1px 2px rgb(11 31 92 / 0.06), 0 8px 24px -12px rgb(11 31 92 / 0.18);
+  --shadow-float: 0 24px 60px -20px rgb(5 14 46 / 0.55);
+  --gutter: clamp(1rem, 3.5vw, 2.5rem);
+  --section-space: clamp(4rem, 9vw, 8rem);
+  --max-width: 80rem;
+  --header-height: 4.5rem;
+}
